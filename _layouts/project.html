@@ -1,9 +1,41 @@
 ---
 layout: default
 ---
-<section class="project-details">
-  <h1>{{ page.title }}</h1>
-  <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
-  <p>{{ page.description }}</p>
-  <p><strong>Tech Stack:</strong> {{ page.tech }}</p>
-</section>
+<div class="consultancy portfolio-case">
+  <section class="consultancy-hero consultancy-service-hero">
+    <a class="consultancy-link" href="{{ '/work/' | relative_url }}">← All work</a>
+    <p class="consultancy-label">{{ page.work_type }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="consultancy-lead">{{ page.description }}</p>
+    <p class="portfolio-disciplines">{{ page.disciplines | join: ' · ' }}</p>
+  </section>
+  {% include portfolio-visual.html project=page %}
+  <div class="consultancy-section portfolio-narrative">
+    {{ content }}
+    {% if page.tech %}
+    <section aria-labelledby="project-tools">
+      <h2 id="project-tools">Tools and technologies</h2>
+      <p>{{ page.tech }}</p>
+    </section>
+    {% endif %}
+    {% if page.link and page.external_label %}
+      <a class="consultancy-link" href="{{ page.link }}">{{ page.external_label }} <span aria-hidden="true">→</span></a>
+    {% endif %}
+  </div>
+  {% if page.related %}
+  <section class="consultancy-section" aria-labelledby="related-projects">
+    <h2 id="related-projects">Related projects</h2>
+    {% include consultancy-projects.html project_ids=page.related %}
+  </section>
+  {% endif %}
+  {% assign related_service = site.data.services | where: 'slug', page.service | first %}
+  <section class="consultancy-enquiry" aria-labelledby="case-enquiry">
+    <h2 id="case-enquiry">Have a related project in mind?</h2>
+    <div class="consultancy-actions">
+      <a class="consultancy-button" href="{{ '/contact/' | relative_url }}?type=project{% if related_service %}&amp;service={{ related_service.slug | url_encode }}{% endif %}">Discuss Your Project</a>
+      {% if related_service %}
+      <a class="consultancy-button consultancy-button-outline" href="{{ '/services/' | append: related_service.slug | append: '/' | relative_url }}">{{ related_service.cta }}</a>
+      {% endif %}
+    </div>
+  </section>
+</div>

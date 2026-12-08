@@ -1,0 +1,18 @@
+<svg class="brand-graph{% if include.class %} {{ include.class }}{% endif %}" viewBox="0 0 360 140"
+     aria-hidden="true" focusable="false">
+  <path class="brand-graph-grid" d="M20 30H340 M20 55H340 M20 80H340 M20 105H340 M60 15V120 M120 15V120 M180 15V120 M240 15V120 M300 15V120"/>
+  {% case include.kind %}
+  {% when 'finance' %}
+    <path class="brand-graph-guide" d="M20 89 60 78 100 89 140 63 180 67 220 45 260 56 300 31 340 38"/>
+    <path class="brand-graph-trace" d="M20 104 60 88 100 96 140 73 180 78 220 55 260 64 300 42 340 48"/>
+    <path class="brand-graph-nodes" d="M137 70h6v6h-6z M217 52h6v6h-6z M297 39h6v6h-6z"/>
+  {% when 'learning' %}
+    <path class="brand-graph-guide" d="M110 101H250 M175 65H315"/>
+    <path class="brand-graph-trace" d="M40 101H110V65H175V29H250 M175 65H250V47H315"/>
+    <path class="brand-graph-nodes" d="M37 98h6v6h-6z M107 62h6v6h-6z M172 62h6v6h-6z M247 26h6v6h-6z M312 44h6v6h-6z"/>
+  {% else %}
+    <path class="brand-graph-guide" d="M45 105H240V55H315 M105 35V105"/>
+    <path class="brand-graph-trace" d="M45 80H105V35H180V55H240V30H315 M180 55V105H240"/>
+    <path class="brand-graph-nodes" d="M42 77h6v6h-6z M102 32h6v6h-6z M177 52h6v6h-6z M237 27h6v6h-6z M312 27h6v6h-6z"/>
+  {% endcase %}
+</svg>

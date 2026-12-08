@@ -12,6 +12,7 @@ author_image:
   path: /assets/images/headshot.png
 description: "Learn how dynamic caching works in Progressive Web Apps (PWAs), when to use it, and how to write clean, reliable caching strategies with Service Workers."
 excerpt_separator: <!--more-->
+journal_topic: technology-engineering
 ---
 
 

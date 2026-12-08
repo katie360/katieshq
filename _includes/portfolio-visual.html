@@ -1,0 +1,16 @@
+{% assign project = include.project %}
+{% if project.image %}
+<figure class="portfolio-visual{% if project.slug == 'personal-brand-digital-experience' %} portfolio-wordmark{% endif %}">
+  <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" loading="lazy" decoding="async" width="{{ project.image_width }}" height="{{ project.image_height }}">
+</figure>
+{% elsif project.visual_steps %}
+<figure class="portfolio-visual portfolio-diagram">
+  <figcaption class="consultancy-label">{{ project.visual_label }}</figcaption>
+  {% if project.graph_style %}
+    {% include brand-graph.html kind=project.graph_style %}
+  {% endif %}
+  <ol class="portfolio-flow">
+    {% for step in project.visual_steps %}<li>{{ step }}</li>{% endfor %}
+  </ol>
+</figure>
+{% endif %}

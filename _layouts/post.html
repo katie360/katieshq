@@ -1,111 +1,62 @@
 ---
 layout: default
 ---
+{% assign topic = site.data.journal_topics[page.journal_topic] %}
+{% assign other_posts = site.posts | where_exp: 'post', 'post.url != page.url' %}
+{% assign same_topic = other_posts | where: 'journal_topic', page.journal_topic %}
+{% assign related_posts = same_topic | concat: other_posts | uniq | slice: 0, 3 %}
+<article class="consultancy journal-publication journal-article" data-journal-article>
+  <header class="journal-article-header">
+    <nav class="journal-article-nav" aria-label="Journal navigation">
+      <a class="consultancy-link" href="{{ '/blog/' | relative_url }}">← The Journal</a>
+      <a class="consultancy-link" href="{{ '/blog/archive/' | relative_url }}">The Archive</a>
+    </nav>
+    {% if topic %}<p class="consultancy-label"><a href="{{ '/blog/archive/' | relative_url }}?topic={{ page.journal_topic }}">{{ topic.title | escape }}</a></p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="consultancy-lead">{{ page.description | escape }}</p>{% endif %}
+    {% include journal-byline.html post=page author=true hide_topic=true %}
+  </header>
 
-<div class="post-page" style="min-height: 80vh; padding: 2rem 1rem;    margin-bottom: 20px;">
-  <article class="post-card" style="max-width: 90%; margin: 0 auto;padding:20px;">
-    {% if page.image %}
-      <img class="post-featured-img" 
-           src="{{ page.image.path | relative_url }}" 
-           alt="{{ page.image.alt | default: 'Featured image for ' | append: page.title }}"
-           style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 2rem;">
-    {% endif %}
-
-    <header class="post-header">
-      <div class="post-meta" style="color: #888; font-size: 0.8rem; margin: 1rem;">
-
-  <span class="post-date">
-    <i class="fas fa-calendar-alt" style="margin-right: 4px;"></i>
-    {{ page.date | date: "%B %d, %Y" }}
-  </span>
-
-  {% if page.author %}
-   
-    <span class="post-author">
-       <i class="fas fa-user" style="margin-right: 4px;"></i>
-      {{ page.author }}
-    </span>
+  {% if page.image.path %}
+  <figure class="journal-article-image">
+    <img src="{{ page.image.path | relative_url }}" alt="{{ page.image.alt | escape }}" decoding="async">
+    {% if page.image.caption %}<figcaption>{{ page.image.caption | escape }}</figcaption>{% endif %}
+  </figure>
   {% endif %}
 
-  {% if page.tags %}
-    
-    <span class="post-tags">
-      {% for tag in page.tags %}
-        <span class="post-category">{{ tag }}</span>
-      {% endfor %}
-    </span>
-  {% endif %}
-
-</div>
-
-      <h1 class="post-title" >{{ page.title | escape }}</h1>
-    </header>
-
-    <div class="post-content" style=" font-size: 0.9rem;">
+  <div class="journal-reading">
+    <nav class="journal-contents" aria-labelledby="journal-contents-title" hidden>
+      <p id="journal-contents-title" class="consultancy-label">In this article</p>
+      <ol></ol>
+    </nav>
+    <div class="post-content journal-prose">
       {{ content }}
     </div>
-  </article>
-</div>
+    <footer class="journal-article-end">
+      {% if page.tags.size > 0 %}
+      <ul class="journal-topic-tags" aria-label="Article topics" role="list">
+        {% for tag in page.tags %}
+        <li><a href="{{ '/blog/archive/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <button type="button" class="journal-copy-link" hidden>Copy article link</button>
+      <span class="journal-copy-status" role="status"></span>
+    </footer>
+  </div>
 
-<!-- Highlight.js for syntax highlighting -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
-<script>hljs.highlightAll();</script>
-
-<!-- Optional: ClipboardJS for copy buttons -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.10/clipboard.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('pre code').forEach((block) => {
-    const button = document.createElement('button');
-    button.innerText = 'Copy';
-    button.className = 'copy-btn';
-    button.style = 'position: absolute; right: 1rem; top: 1rem;';
-    const wrapper = document.createElement('div');
-    wrapper.style = 'position: relative;';
-    block.parentNode.insertBefore(wrapper, block);
-    wrapper.appendChild(block);
-    wrapper.appendChild(button);
-
-    const clipboard = new ClipboardJS(button, {
-      target: () => block
-    });
-
-    clipboard.on('success', () => {
-      button.innerText = 'Copied!';
-      setTimeout(() => button.innerText = 'Copy', 2000);
-    });
-  });
-});
-</script>
-
-<style>
-.copy-btn {
-  background-color: #333;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-.copy-btn:hover {
-  background-color: #555;
-}
-blockquote {
-  border-left: 4px solid #ab0545;
-  padding-left: 1rem;
-  color: #555;
-  margin: 1rem 0;
-  font-style: italic;
-}
-pre code {
-  background: #f4f4f4;
-  padding: 1rem;
-  display: block;
-  overflow-x: auto;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
-}
-</style>
+  {% if related_posts.size > 0 %}
+  <section class="journal-editorial-section journal-related" aria-labelledby="journal-related-title">
+    <h2 id="journal-related-title">Related Articles</h2>
+    <div class="journal-latest">
+      {% for related in related_posts %}
+        {% include journal-teaser.html post=related %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+<script defer src="{{ '/js/journal-article.js' | relative_url }}"></script>
+{% if page.math or content contains 'type="math/tex' %}
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+{% endif %}

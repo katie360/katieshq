@@ -1,0 +1,12 @@
+- id: all
+  title: All Work
+- id: engineering
+  title: Engineering
+- id: design
+  title: Design
+- id: products
+  title: Products
+- id: business
+  title: Business Solutions
+- id: research
+  title: Research & Innovation

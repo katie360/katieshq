@@ -1,0 +1,15 @@
+{% assign post = include.post %}
+<article class="journal-teaser{% if include.image and post.image.path %} journal-teaser-with-image{% endif %}">
+  {% if include.image and post.image.path %}
+  <div class="journal-teaser-image">
+    <img src="{{ post.image.path | relative_url }}" alt="{{ post.image.alt | escape }}" loading="lazy" decoding="async">
+  </div>
+  {% endif %}
+  <div>
+    {% include journal-byline.html post=post %}
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    {% if include.summary %}
+    <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 30 }}</p>
+    {% endif %}
+  </div>
+</article>

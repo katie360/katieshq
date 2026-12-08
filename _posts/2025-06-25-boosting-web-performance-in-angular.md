@@ -12,10 +12,10 @@ author_image:
   path: /assets/images/headshot.png
 description: "Practical techniques to make your Angular apps load faster, perform better, and delight users — from lazy loading to build optimization."
 excerpt_separator: <!--more-->
+journal_topic: technology-engineering
 ---
 
-
-# Boosting Web Performance in Angular
+<span id="boosting-web-performance-in-angular"></span>
 
 As technology continues to advance, web users don’t have the patience for slow-loading applications. Achieving top-tier performance isn’t just about writing clean code; it’s about knowing and applying the right techniques and tools to boost your app’s speed and responsiveness.
 

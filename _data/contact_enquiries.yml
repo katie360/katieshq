@@ -1,0 +1,20 @@
+- id: project
+  label: I have a project in mind.
+  subject: Project enquiry
+  prompt: Tell me about your project.
+- id: support
+  label: I need advice or technical support.
+  subject: Advice or technical support
+  prompt: What would you like help with?
+- id: opportunity
+  label: I have a professional opportunity.
+  subject: Professional opportunity
+  prompt: Tell me about the opportunity.
+- id: collaboration
+  label: I'd like to collaborate.
+  subject: Collaboration enquiry
+  prompt: What could we work on together?
+- id: general
+  label: Something else.
+  subject: General enquiry
+  prompt: What's on your mind?

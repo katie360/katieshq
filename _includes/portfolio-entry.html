@@ -1,0 +1,11 @@
+{% assign project = include.project %}
+<article class="portfolio-entry{% if include.featured %} portfolio-feature{% endif %}" data-work-categories="{{ project.categories | join: ' ' }}">
+  {% if include.featured %}{% include portfolio-visual.html project=project %}{% endif %}
+  <div class="portfolio-entry-copy">
+    <p class="consultancy-label">{{ project.work_type }}</p>
+    <h3>{{ project.title | escape }}</h3>
+    <p>{{ project.description }}</p>
+    <p class="portfolio-disciplines">{{ project.disciplines | join: ' · ' }}</p>
+    <a class="consultancy-link" href="{{ project.url | relative_url }}" aria-label="View case study for {{ project.title | escape }}">View Case Study <span aria-hidden="true">→</span></a>
+  </div>
+</article>

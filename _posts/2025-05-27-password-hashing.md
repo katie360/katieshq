@@ -12,6 +12,7 @@ author_image:
   path: /assets/images/headshot.png
 description: "Understand how password hashing works, why it's important, and how to securely implement it in C#. Learn about salting, SHA-256, and real-world security practices."
 excerpt_separator: <!--more-->
+journal_topic: technology-engineering
 ---
 
 ## So, What Is Hashing?

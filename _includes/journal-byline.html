@@ -1,0 +1,16 @@
+{% assign post = include.post %}
+{% assign topic = site.data.journal_topics[post.journal_topic] %}
+{% assign words = post.content | strip_html | number_of_words %}
+{% assign minutes = words | plus: 219 | divided_by: 220 | at_least: 1 %}
+<p class="journal-byline">
+  {% if topic and include.hide_topic != true %}
+    {% if include.link_topic %}
+    <a href="{{ '/blog/archive/' | relative_url }}?topic={{ post.journal_topic }}">{{ topic.title | escape }}</a>
+    {% else %}
+    <span>{{ topic.title | escape }}</span>
+    {% endif %}
+  {% endif %}
+  {% if include.author %}<span>{{ post.author | default: 'Kate Ratemo' | escape }}</span>{% endif %}
+  <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+  <span>{{ minutes }} min read</span>
+</p>

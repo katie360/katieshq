@@ -1,0 +1,26 @@
+<li><a href="{{ '/' | relative_url }}">Home</a></li>
+{% if include.services_dropdown %}
+<li class="services-nav">
+  <details class="services-dropdown">
+    <summary>Services</summary>
+    <ul class="services-menu">
+      <li class="services-menu-all"><a href="{{ '/services/' | relative_url }}">View All Services <span aria-hidden="true">→</span></a></li>
+      {% for service in site.data.services %}
+      <li>
+        <a href="{{ '/services/' | append: service.slug | append: '/' | relative_url }}">
+          <strong>{{ service.title | escape }}</strong>
+          <span>{{ service.nav }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+</li>
+{% else %}
+<li><a href="{{ '/services/' | relative_url }}">Services</a></li>
+{% endif %}
+<li><a href="{{ '/work/' | relative_url }}">Work</a></li>
+<li><a href="{{ '/blog/' | relative_url }}">Journal</a></li>
+<li><a href="{{ '/impact/' | relative_url }}">Impact</a></li>
+<li><a href="{{ '/about/' | relative_url }}">About</a></li>
+<li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>

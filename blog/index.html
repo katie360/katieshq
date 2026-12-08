@@ -1,73 +1,71 @@
 ---
 layout: default
-title: Blog
+title: Journal
+description: Kate Ratemo’s Journal explores technology, finance, design, business and the things in between.
+permalink: /blog/
 ---
-
-<div class="blog-page" style="padding-top: 50px; min-height: 80vh;">
-  <section class="blog-hero">
-    <h1 class="blog-title">Welcome to My Blog!</h1>
-    <p class="blog-subtitle">This is where I share what I’m building, learning, and loving in tech, leadership, and creative work. Take a look around!</p>
+{% assign featured = site.posts | where: 'journal_featured', true | first | default: site.posts.first %}
+{% assign remaining = site.posts | where_exp: 'post', 'post.url != featured.url' %}
+{% assign latest = remaining | slice: 0, 3 %}
+{% assign older = remaining | slice: 3, remaining.size %}
+{% assign archive_picks = older | where: 'journal_archive_pick', true | slice: 0, 3 %}
+{% if archive_picks.size == 0 %}{% assign archive_picks = older | slice: 0, 3 %}{% endif %}
+<div class="consultancy journal-publication">
+  <section class="consultancy-hero journal-publication-hero">
+    <p class="consultancy-label">The Journal</p>
+    <h1>A curious mind. An evolving perspective.</h1>
+    <p class="consultancy-lead">Exploring ideas, sharing discoveries and making sense of the world through technology, design, business and the things in between.</p>
   </section>
-  
 
-  <section class="all-posts-section">
-    <h2 class="section-title">All Blog Posts</h2>
-    <form class="blog-search-filter" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1rem;">
-      <label for="blog-search" style="display:none">Search posts</label>
-      <input id="blog-search" class="blog-search-input" type="text" placeholder="Search posts..." oninput="filterBlogPosts()" autocomplete="off" style="padding:0.6rem 1rem; border-radius:1.2rem; border:1px solid #ccc; min-width:220px;" />
-    </form>
-    <div class="blog-posts">
-      {% if paginator.posts %}
-        {% for post in paginator.posts %}
-          <div class="card">
-            <div class="card-banner">
-              <p class="category-tag popular">
-                {{ post.categories[0] | capitalize }}
-              </p>
-              <img class="banner-img" 
-                src="{{ post.image.path | default: '/assets/images/default.jpg' | relative_url }}" 
-                alt="{{ post.image.alt | default: 'Blog thumbnail' }}">
-            </div>
-            <div class="card-body">
-              <p class="blog-hashtag">
-                {% assign limited_tags = post.tags | slice: 0, 3 %}
-                {% for tag in limited_tags %}
-                  <a href="{{ '/tags/' | append: tag | relative_url }}" class="post-category sm">{{ tag }}</a>
-                {% endfor %}
-              </p>
-              <h2 class="blog-title">
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              </h2>
-              <p class="blog-description">
-                {{ post.excerpt | strip_html | truncatewords: 20 }}
-              </p>
-              <a href="{{ post.url | relative_url }}" class="read-more">Read More</a>
-            </div>
-          </div>
-        {% endfor %}
-      {% else %}
-        <p>No posts found.</p>
-      {% endif %}
-    </div>
+  {% if featured %}
+  <section class="journal-editorial-section" aria-labelledby="featured-story">
+    <h2 id="featured-story" class="consultancy-label journal-section-label">Featured Story</h2>
+    {% include journal-teaser.html post=featured image=true summary=true %}
+  </section>
+  {% endif %}
 
-    <div class="pagination" style="margin-top: 2rem; text-align: center; display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap;">
-      {% if paginator.previous_page %}
-        <a href="{{ paginator.previous_page_path | relative_url }}" class="pagination-arrow prev-page">&laquo; Prev</a>
-      {% endif %}
-      {% for page in (1..paginator.total_pages) %}
-        {% if page == paginator.page %}
-          <span class="pagination-page current">{{ page }}</span>
-        {% elsif page == 1 %}
-          <a href="/blog/" class="pagination-page">1</a>
+  {% if latest.size > 0 %}
+  <section class="journal-editorial-section" aria-labelledby="latest-writing">
+    <h2 id="latest-writing">Latest Writing</h2>
+    <div class="journal-latest">
+      {% for post in latest %}
+        {% if forloop.first %}
+          {% include journal-teaser.html post=post image=true summary=true %}
         {% else %}
-          <a href="{{ paginator.paginate_path | replace: ':num', page }}" class="pagination-page">{{ page }}</a>
+          {% include journal-teaser.html post=post summary=true %}
         {% endif %}
       {% endfor %}
-      {% if paginator.next_page %}
-        <a href="{{ paginator.next_page_path | relative_url }}" class="pagination-arrow next-page">Next &raquo;</a>
-      {% endif %}
     </div>
-    <script src="/js/filterBlogPosts.js"></script>
   </section>
-  {% include explore-category.html %}
+  {% endif %}
+
+  {% if site.posts.size > 0 %}
+  <section class="journal-editorial-section journal-topics" aria-labelledby="explore-topic">
+    <h2 id="explore-topic">Explore by Topic</h2>
+    <ul role="list">
+      {% for entry in site.data.journal_topics %}
+      {% assign topic_posts = site.posts | where: 'journal_topic', entry[0] %}
+      {% if topic_posts.size > 0 %}
+        <li><a href="{{ '/blog/archive/' | relative_url }}?topic={{ entry[0] }}">{{ entry[1].title | escape }} <span aria-hidden="true">→</span></a></li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if archive_picks.size > 0 %}
+  <section class="journal-editorial-section" aria-labelledby="from-the-archive">
+    <h2 id="from-the-archive">From the Archive</h2>
+    <div class="journal-editorial-list">
+      {% for post in archive_picks %}
+        {% include journal-teaser.html post=post %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="consultancy-enquiry" aria-labelledby="explore-journal">
+    <h2 id="explore-journal">Explore the Journal</h2>
+    <a class="consultancy-button" href="{{ '/blog/archive/' | relative_url }}">View All Articles <span aria-hidden="true">→</span></a>
+  </section>
 </div>

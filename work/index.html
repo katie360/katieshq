@@ -1,0 +1,47 @@
+---
+layout: default
+title: Work
+description: Explore Kate Ratemo’s selected work across software engineering, digital design, product development and technology research.
+permalink: /work/
+---
+<div class="consultancy portfolio-page" data-work-index>
+  <section class="consultancy-hero portfolio-hero">
+    <p class="consultancy-label">Selected Work</p>
+    <h1>Ideas in motion. Solutions in practice.</h1>
+    <p class="consultancy-lead">A collection of projects, products and explorations that bring together technical thinking, creative expression and practical problem-solving.</p>
+  </section>
+
+  <div class="portfolio-filters" hidden role="group" aria-label="Filter projects">
+    {% for category in site.data.work_categories %}
+    <button type="button" data-work-filter="{{ category.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ category.title | escape }}</button>
+    {% endfor %}
+  </div>
+  <p class="portfolio-filter-status" role="status"></p>
+
+  {% assign ordered_projects = site.projects | sort: 'work_order' %}
+  <section class="consultancy-section portfolio-section" data-work-group aria-labelledby="featured-work">
+    <h2 id="featured-work">Featured work</h2>
+    {% for project in ordered_projects %}
+      {% if project.featured %}{% include portfolio-entry.html project=project featured=true %}{% endif %}
+    {% endfor %}
+  </section>
+
+  <section class="consultancy-section portfolio-section" data-work-group aria-labelledby="project-collection">
+    <h2 id="project-collection">More projects</h2>
+    <div class="portfolio-entries">
+      {% for project in ordered_projects %}
+        {% unless project.featured %}{% include portfolio-entry.html project=project %}{% endunless %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="consultancy-enquiry" aria-labelledby="work-enquiry-heading">
+    <h2 id="work-enquiry-heading">Have something in mind?</h2>
+    <p>Whether you are exploring an idea, solving a business challenge or looking for someone to build with, let's start a conversation.</p>
+    <div class="consultancy-actions">
+      <a class="consultancy-button" href="{{ '/contact/' | relative_url }}?type=project">Discuss Your Project</a>
+      <a class="consultancy-button consultancy-button-outline" href="{{ '/services/' | relative_url }}">Explore Services</a>
+    </div>
+  </section>
+</div>
+<script src="{{ '/js/work-filter.js' | relative_url }}" defer></script>

@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{% assign service = site.data.services | where: 'slug', page.service | first %}
+<div class="consultancy">
+  <section class="consultancy-hero consultancy-service-hero">
+    <a class="consultancy-link" href="{{ '/services/' | relative_url }}">← All services</a>
+    <p class="consultancy-label">{{ service.number }} / Services</p>
+    <h1>{{ service.title | escape }}</h1>
+    <p class="consultancy-value">{{ service.headline }}</p>
+    <p class="consultancy-lead">{{ service.description }}</p>
+    <a class="consultancy-button" href="{{ '/contact/' | relative_url }}?type=project&amp;service={{ service.slug | url_encode }}">Discuss Your Project</a>
+  </section>
+
+  <section class="consultancy-section consultancy-split" aria-labelledby="challenges-heading">
+    <h2 id="challenges-heading">Common challenges</h2>
+    <ul class="consultancy-capabilities">
+      {% for challenge in service.challenges %}<li>{{ challenge }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="consultancy-section consultancy-split" aria-labelledby="help-heading">
+    <h2 id="help-heading">How I can help</h2>
+    <div>
+      <p>{{ service.help }}</p>
+      <h3>Services</h3>
+      <ul class="consultancy-capabilities">
+        {% for capability in service.capabilities %}<li>{{ capability }}</li>{% endfor %}
+      </ul>
+      <h3>What you could take away</h3>
+      <p>{{ service.deliverables }}</p>
+    </div>
+  </section>
+
+  {% if service.projects %}
+  <section class="consultancy-section" aria-labelledby="related-work-heading">
+    <h2 id="related-work-heading">Relevant work</h2>
+    {% include consultancy-projects.html project_ids=service.projects %}
+  </section>
+  {% endif %}
+
+  <section class="consultancy-section" aria-labelledby="process-heading">
+    <h2 id="process-heading">How we work together</h2>
+    <ol class="consultancy-columns consultancy-process">
+      <li><h3>Understand the need</h3><p>We discuss what you want to achieve, what you already have and where you need support.</p></li>
+      <li><h3>Agree on the scope</h3><p>We choose the first step and agree on the work, deliverables and how to review them.</p></li>
+      <li><h3>Build and review</h3><p>We review the work against your goals and decide what to refine or hand over.</p></li>
+    </ol>
+  </section>
+
+  {% if service.faq %}
+  <section class="consultancy-section consultancy-split" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">FAQ</h2>
+    <div><h3>{{ service.faq.question }}</h3><p>{{ service.faq.answer }}</p></div>
+  </section>
+  {% endif %}
+
+  {% include consultancy-enquiry.html service_slug=service.slug %}
+</div>

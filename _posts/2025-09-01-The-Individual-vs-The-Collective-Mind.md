@@ -7,14 +7,14 @@ categories: [Psychology, Self-Awareness]
 tags: [society, identity, culture]
 image:
   path: /assets/images/book.jpg
-  alt: "Illustration of options trading in capital markets"
+  alt: "An open book beside a window with candles and other books"
 author_image:
   path: /assets/images/book.jpg
-description: "A beginner-friendly breakdown of capital markets with a spotlight on options — what they are, how they work, and why they matter."
+description: "A reflection on how intuition, identity and the groups we belong to shape what we believe."
 excerpt_separator: <!--more-->
+journal_featured: true
+journal_topic: perspectives
 ---
-
-# 
 
 ## The Rider and the Elephant
 

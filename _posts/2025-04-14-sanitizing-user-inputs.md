@@ -12,9 +12,10 @@ author_image:
   path: /assets/images/headshot.png
 description: "Learn the importance of input sanitization in preventing common security threats like XSS and SQL injection, plus how to apply it effectively in your code."
 excerpt_separator: <!--more-->
+journal_topic: technology-engineering
 ---
 
-# Input Sanitization.
+<span id="input-sanitization"></span>
 
 When developing a secure web app, one of the most critical steps is sanitizing user inputs. Think of user inputs  like search bars, forms, or APIs ,as doorways into your application. Without proper sanitization, you're leaving those doors wide open. Any point where users can send data into your system represents a potential attack vector.
 

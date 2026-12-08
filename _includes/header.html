@@ -1,15 +1,13 @@
-<header>
+<header class="site-header">
   <div class="container header-container">
-    <a href="/" class="logo"><img src="/assets/images/katie.png" alt="katie"></a>
-    <nav>
-      <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/about/">About Me</a></li>
-        <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
-      </ul>
-      <button class="mobile-menu-btn">
-        <i class="fas fa-bars"></i>
+    <a href="{{ '/' | relative_url }}" class="logo"><img src="{{ '/assets/images/bulk.png' | relative_url }}" alt="Kate Ratemo"></a>
+    <nav aria-label="Main navigation">
+      <button class="mobile-menu-btn" type="button" aria-label="Main menu" aria-controls="main-nav-links" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
+      <ul class="nav-links" id="main-nav-links">
+        {% include navigation-links.html services_dropdown=true %}
+      </ul>
     </nav>
   </div>
 </header>

@@ -1,0 +1,60 @@
+---
+layout: default
+title: Services
+description: Explore Kate Ratemo’s services in business automation, digital experiences, product development and emerging technology research.
+permalink: /services/
+---
+<div class="consultancy">
+  <section class="consultancy-hero services-hero-graph">
+    <div>
+      <p class="consultancy-label">Services</p>
+      <h1>Better solutions for the way you work, create and grow.</h1>
+      <p class="consultancy-lead">From improving business operations to building digital products and creating better experiences, I bring together technology, design and strategic thinking to solve challenges that matter.</p>
+      <div class="consultancy-actions">
+        <a class="consultancy-button" href="{{ '/contact/' | relative_url }}?type=project">Discuss Your Project</a>
+        <a class="consultancy-button consultancy-button-outline" href="{{ '/services/#offerings' | relative_url }}">Explore Services <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    {% include brand-graph.html kind="engineering" %}
+  </section>
+
+  <section id="offerings" class="consultancy-section" aria-labelledby="offerings-heading">
+    <h2 id="offerings-heading">How I can help</h2>
+    <ol class="consultancy-offerings" role="list">
+      {% for service in site.data.services %}
+      <li class="consultancy-offering">
+        <span class="consultancy-number" aria-hidden="true">{{ service.number }}</span>
+        <div>
+          <h3>{{ service.title | escape }}</h3>
+          <p class="consultancy-value">{{ service.headline }}</p>
+          <p>{{ service.description }}</p>
+          <a class="consultancy-link" href="{{ '/services/' | append: service.slug | append: '/' | relative_url }}">{{ service.cta }} <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="consultancy-capabilities">
+          {% for capability in service.capabilities %}
+          <li>{{ capability }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="consultancy-section" aria-labelledby="engagement-heading">
+    <h2 id="engagement-heading">The right support for what you need.</h2>
+    <div class="consultancy-columns">
+      <div><h3>Project-Based Work</h3><p>For clearly defined projects, websites, applications or business solutions.</p></div>
+      <div><h3>Consultancy &amp; Technical Support</h3><p>For businesses seeking guidance, improvements or assistance with existing systems.</p></div>
+      <div><h3>Collaboration &amp; Innovation</h3><p>For founders, teams and organisations exploring ideas, products or new opportunities.</p></div>
+    </div>
+  </section>
+
+  <section class="consultancy-section" aria-labelledby="related-work-heading">
+    <h2 id="related-work-heading">Relevant work</h2>
+    {% assign project_ids = 'enterprise-software-modernisation,personal-brand-digital-experience,techtwirls' | split: ',' %}
+    {% include consultancy-projects.html project_ids=project_ids %}
+    <a class="consultancy-link" href="{{ '/work/' | relative_url }}">View Selected Work <span aria-hidden="true">→</span></a>
+  </section>
+
+  {% include consultancy-enquiry.html %}
+</div>

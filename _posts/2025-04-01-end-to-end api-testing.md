@@ -12,9 +12,11 @@ author_image:
    path: /assets/images/headshot.png
 description: "A deep dive into end-to-end API testing, tools, strategies, and how to make it reliable for modern development teams."
 excerpt_separator: <!--more-->
+journal_archive_pick: true
+journal_topic: technology-engineering
 ---
 
-# **API Quality Series: End-to-End API Testing**
+<span id="api-quality-series-end-to-end-api-testing"></span>
 
 ## **Introduction**
 

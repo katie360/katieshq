@@ -12,9 +12,11 @@ author_image:
   path: /assets/images/headshot.png
 description: "Explore the key differences between REST and GraphQL APIs — when to use each, how they work, and which suits your project's needs best."
 excerpt_separator: <!--more-->
+journal_archive_pick: true
+journal_topic: technology-engineering
 ---
 
-# REST APIs vs GraphQL
+<span id="rest-apis-vs-graphql"></span>
 
 If you’ve spent any time building or using web applications, you’ve probably heard about REST APIs. But in recent years, there’s been a lot of buzz around something called GraphQL. If you’re wondering what these are, how they’re different, and which one you should use for your next project, you’re in the right place.
 

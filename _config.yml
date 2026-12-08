@@ -18,28 +18,31 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Your awesome title
-email: your-email@example.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+title: Kate Ratemo
+tagline: Technology, Design & Strategy
+github_url: https://github.com/katie360
+linkedin_url: https://www.linkedin.com/in/kateratemo/
+description: Kate Ratemo is a Nairobi-based software engineer working across software development, digital design and product strategy. Explore her work, services and journal.
+social_image: /assets/images/kate-social.jpg
+social_image_alt: Kate Ratemo’s portrait alongside her name and Technology, Design and Strategy on an ivory and blue background
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+url: "https://kateratemo.co.ke"
+# Optional public enquiry endpoint. Accept multipart POST and return JSON {"ok": true}
+# only after accepting delivery. Validate fields, reject _gotcha, and limit abuse
+# on the server. For a hosted endpoint, allow this site's origin for CORS.
+contact_form_endpoint: ""
+contact_form_privacy_url: ""
 
 # Build settings
 # theme: minima
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-paginate
-paginate: 3 # Show 6 posts per page
-paginate_path: "/blog/page:num/"
 collections:
   projects:
     output: true
+
+exclude:
+  - DESIGN_SYSTEM.md
 
 
 # Exclude from processing.

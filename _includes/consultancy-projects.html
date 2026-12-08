@@ -1,0 +1,12 @@
+<div class="consultancy-columns consultancy-work">
+  {% for project_id in include.project_ids %}
+    {% assign project = site.projects | where: 'slug', project_id | first %}
+    {% if project %}
+    <article>
+      <p class="consultancy-label">{{ project.work_type }}</p>
+      <h3><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+      <p>{{ project.description }}</p>
+    </article>
+    {% endif %}
+  {% endfor %}
+</div>

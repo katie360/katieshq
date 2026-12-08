@@ -12,9 +12,10 @@ author_image:
   path: /assets/images/cmarket.jpg
 description: "A beginner-friendly breakdown of capital markets with a spotlight on options — what they are, how they work, and why they matter."
 excerpt_separator: <!--more-->
+journal_topic: finance-fintech
 ---
 
-# Understanding Capital Markets - A Focus on Options
+<span id="understanding-capital-markets---a-focus-on-options"></span>
 
 ## What Are Capital Markets?
 Capital markets are financial markets where individuals and institutions buy and sell financial securities such as stocks, bonds, and derivatives. They play a crucial role in the global economy by providing a way for businesses to raise capital and for investors to trade securities. These markets can be divided into two main categories:

@@ -12,6 +12,7 @@ author_image:
   path: /assets/images/headshot.png
 description: "Learn how service workers and caching work together to keep your web app fast, reliable, and available even without an internet connection."
 excerpt_separator: <!--more-->
+journal_topic: technology-engineering
 ---
 
 

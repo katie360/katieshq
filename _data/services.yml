@@ -1,0 +1,100 @@
+- slug: operational-efficiency
+  number: "01"
+  title: Operational Efficiency
+  headline: Make your business work better.
+  nav: Automation, software and business systems.
+  description: Reduce manual work, simplify everyday processes and connect the systems your business depends on.
+  cta: Explore Operational Solutions
+  challenges:
+    - Your team enters the same information in several places.
+    - Routine tasks depend on spreadsheets, workarounds or manual handovers.
+    - It takes too long to pull together reliable reports.
+  help: I look at where work slows down, what your team needs to see and which tools already serve you well. Together, we decide where automation, integration or a better internal tool would make the biggest difference.
+  capabilities:
+    - Custom software development
+    - Business process automation
+    - Workflow improvement
+    - Systems and API integration
+    - Internal business tools
+    - Reporting and dashboards
+    - Application modernisation
+  deliverables: A workflow map, an automated process, a systems integration, an internal tool or a reporting dashboard.
+  projects: [enterprise-software-modernisation, transactly, taskflow]
+  faq:
+    question: Can we improve the tools we already use?
+    answer: Yes. The first step is to review your systems and work out where a targeted improvement or integration would help.
+- slug: digital-experiences
+  number: "02"
+  title: Digital Experiences
+  headline: Make every interaction count.
+  nav: Websites, UI/UX and visual design.
+  description: Create digital experiences that are visually considered, intuitive to use and aligned with the needs of your audience.
+  cta: Explore Digital Experiences
+  challenges:
+    - Visitors struggle to find information or complete a task.
+    - Your website feels inconsistent or is difficult to update.
+    - An interface works on desktop but frustrates people on phones.
+  help: I start with what your users need to do, then shape the content, navigation and design around those tasks. We can improve an existing site or design and build a new experience.
+  capabilities:
+    - Website design and development
+    - WordPress and CMS solutions
+    - UI/UX design
+    - Visual and interface design
+    - Responsive web applications
+    - Website maintenance and improvements
+    - Wireframing and prototyping
+  deliverables: A content and navigation plan, wireframes, an interactive prototype, a responsive website or an editable CMS.
+  projects: [personal-brand-digital-experience, matrix-precast]
+  faq:
+    question: Can you work with an existing website?
+    answer: Yes. We can focus on a specific page, user journey or maintenance issue, depending on what the site needs.
+- slug: product-business-solutions
+  number: "03"
+  title: Product & Business Solutions
+  headline: Give your ideas direction and structure.
+  nav: Product development, analysis and strategy.
+  description: Whether you are starting with an idea or facing an existing business challenge, develop a clearer understanding of the problem and a practical direction for solving it.
+  cta: Explore Product Solutions
+  challenges:
+    - You have a product idea and need to know what to build first.
+    - Stakeholders have competing requirements.
+    - You need a practical plan for turning a problem into a working product.
+  help: I help you define the problem, identify what customers need and decide what to test first. From there we can document the requirements, design the solution or build a small first version.
+  capabilities:
+    - Business and requirements analysis
+    - Product discovery and planning
+    - Digital product development
+    - Solution design and architecture
+    - MVP development
+    - Technical documentation
+    - Technology advisory
+  deliverables: A discovery brief, prioritised requirements, a solution design, a product roadmap or a minimum viable product.
+  projects: [nerea, taskflow, fintrack]
+  faq:
+    question: Can we begin with discovery?
+    answer: Yes. Discovery can be a standalone engagement that gives you a clearer problem definition and a plan for what to test next.
+- slug: innovation-opportunities
+  number: "04"
+  title: Innovation & Emerging Technologies
+  headline: Explore what is possible and make it useful.
+  nav: Research, AI exploration and prototyping.
+  description: Investigate emerging technologies, test new concepts and explore opportunities to create meaningful improvements.
+  cta: Explore Innovation
+  challenges:
+    - You want to know whether AI or another emerging technology could help with a specific problem.
+    - An idea looks promising but needs a small test before you invest further.
+    - You need to compare approaches and understand what is feasible.
+  help: I help turn an open question into a focused experiment. We agree on what to learn, test the most important assumptions and use the results to decide what to do next.
+  capabilities:
+    - Research and development
+    - AI use-case exploration
+    - Proof-of-concept development
+    - Technical feasibility research
+    - Emerging technology exploration
+    - Experimental digital products
+    - Innovation initiatives
+  deliverables: A feasibility brief, a shortlist of use cases, an experimental prototype or a proof of concept with findings and next steps.
+  projects: [nerea, techtwirls]
+  faq:
+    question: Do we need to know which technology to use?
+    answer: No. Start with the problem and the outcome you want. Research can help determine which approaches are worth testing.

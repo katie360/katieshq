@@ -1,0 +1,99 @@
+---
+layout: default
+title: Contact
+description: Get in touch with Kate Ratemo about a project, technical support, a professional opportunity or a collaboration.
+permalink: /contact/
+---
+{% assign contact_email = site.data.contact.email %}
+<div class="consultancy contact-page">
+  <header class="contact-intro">
+    <p class="consultancy-label">Let’s Connect</p>
+    <h1>Something good starts here.</h1>
+    <p class="consultancy-lead">A project, an idea, an opportunity or simply a conversation. I’d love to hear what’s on your mind.</p>
+  </header>
+
+  <section class="contact-enquiry" id="collaboration" aria-labelledby="enquiry-heading">
+    <h2 id="enquiry-heading">What brings you here?</h2>
+    <form class="contact-form" data-contact-form data-email="{{ contact_email }}"
+          data-endpoint="{{ site.contact_form_endpoint | escape }}" hidden>
+      <fieldset class="contact-types" aria-describedby="enquiry-type-error">
+        <legend class="visually-hidden">Enquiry type</legend>
+        <div class="contact-type-options">
+          {% for enquiry in site.data.contact_enquiries %}
+          <label>
+            <input type="radio" name="enquiry_type" value="{{ enquiry.id }}" required
+                   data-subject="{{ enquiry.subject | escape }}" data-prompt="{{ enquiry.prompt | escape }}">
+            <span>{{ enquiry.label | escape }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <p class="contact-error" id="enquiry-type-error" hidden></p>
+      </fieldset>
+
+      <div class="contact-fields">
+        <div>
+          <label for="contact-name">Full name</label>
+          <input id="contact-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="contact-name-error">
+          <p class="contact-error" id="contact-name-error" hidden></p>
+        </div>
+        <div>
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-email-error">
+          <p class="contact-error" id="contact-email-error" hidden></p>
+        </div>
+        <div>
+          <label for="contact-organisation">Organisation <span>(optional)</span></label>
+          <input id="contact-organisation" name="organisation" autocomplete="organization" maxlength="120">
+        </div>
+        <div class="contact-service" hidden>
+          <label for="contact-service">Service <span>(optional)</span></label>
+          <select id="contact-service" name="service" disabled>
+            <option value="">Choose a service</option>
+            {% for service in site.data.services %}
+            <option value="{{ service.slug }}">{{ service.title | escape }}</option>
+            {% endfor %}
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="contact-message">
+          <label for="contact-message" id="contact-message-label">What’s on your mind?</label>
+          <textarea id="contact-message" name="message" rows="5" maxlength="2000" required aria-describedby="contact-message-error"></textarea>
+          <p class="contact-error" id="contact-message-error" hidden></p>
+        </div>
+      </div>
+
+      <div hidden>
+        <label for="contact-company-website">Leave this field blank</label>
+        <input id="contact-company-website" name="_gotcha" autocomplete="off" tabindex="-1">
+      </div>
+
+      <p id="contact-delivery-note" class="contact-delivery-note">This opens a draft in your email app. Send it from there when you’re ready.</p>
+      <button class="consultancy-button" type="submit" aria-describedby="contact-delivery-note">Start a Conversation</button>
+      <p class="contact-status" role="status" aria-atomic="true"></p>
+      <p class="contact-submit-error" role="alert" hidden></p>
+      <p class="contact-privacy"><a class="consultancy-link" href="#contact-privacy">How your enquiry is handled</a></p>
+    </form>
+    <noscript>
+      <p>You can <a class="consultancy-link" href="mailto:{{ contact_email }}">email me directly</a> to start a conversation.</p>
+    </noscript>
+  </section>
+
+  <aside class="contact-channels" aria-labelledby="contact-channels-heading">
+    <h2 id="contact-channels-heading">Prefer a different way to connect?</h2>
+    <ul role="list">
+      <li><a class="consultancy-link" href="mailto:{{ contact_email }}">Email Kate</a></li>
+      <li><a class="consultancy-link" href="{{ site.linkedin_url }}">LinkedIn</a></li>
+      <li><a class="consultancy-link" href="{{ site.github_url }}">GitHub</a></li>
+    </ul>
+    <p>Based in Nairobi, Kenya.<br>Open to global opportunities and collaborations.</p>
+  </aside>
+
+  <section class="consultancy-section contact-privacy-note" id="contact-privacy" aria-labelledby="contact-privacy-heading">
+    <h2 id="contact-privacy-heading">Enquiry privacy</h2>
+    <p>I use the details you share to read and respond to your enquiry. Share only what’s relevant, and leave out passwords, payment details and confidential material.</p>
+    {% if site.contact_form_privacy_url and site.contact_form_privacy_url != '' %}
+    <p><a class="consultancy-link" href="{{ site.contact_form_privacy_url | escape }}">Form provider privacy information</a></p>
+    {% endif %}
+  </section>
+</div>
+<script defer src="{{ '/js/contact.js' | relative_url }}"></script>

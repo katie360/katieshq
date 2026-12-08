@@ -1,61 +1,86 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 🌸 1. Smooth Scroll for Nav Links
-  const navLinks = document.querySelectorAll('nav a[href^="#"]');
-  navLinks.forEach(link => {
-    link.addEventListener("click", e => {
-      e.preventDefault();
-      const targetId = link.getAttribute("href");
-      const target = document.querySelector(targetId);
+  // Mobile Menu Toggle
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  const navigation = navLinks?.closest('nav');
+  const services = navLinks?.querySelector('.services-dropdown');
+  const summary = services?.querySelector('summary');
+  
+  if (mobileMenuBtn && navigation) {
+    const closeServices = () => {
+      if (services) services.open = false;
+    };
+    const closeMenu = () => {
+      navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      closeServices();
+    };
+
+    mobileMenuBtn.addEventListener('click', () => {
+      if (navLinks.classList.contains('active')) {
+        closeMenu();
+      } else {
+        navLinks.classList.add('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) closeMenu();
+    });
+
+    document.addEventListener('click', event => {
+      if (!navigation.contains(event.target)) closeMenu();
+      else if (services && !services.contains(event.target)) closeServices();
+    });
+
+    services?.addEventListener('focusout', event => {
+      if (event.relatedTarget && !services.contains(event.relatedTarget)) closeServices();
+    });
+
+    navigation.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (services?.open) {
+        closeServices();
+        summary.focus();
+      } else if (navLinks.classList.contains('active')) {
+        closeMenu();
+        mobileMenuBtn.focus();
+      } else {
+        return;
+      }
+      event.preventDefault();
+    });
+
+    navigation.addEventListener('focusout', event => {
+      if (event.relatedTarget && !navigation.contains(event.relatedTarget)) closeMenu();
+    });
+
+    window.matchMedia('(max-width: 900px)').addEventListener('change', closeMenu);
+  }
+  
+  // Smooth scroll to section on CTA click
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.getElementById(this.getAttribute('href').slice(1));
       if (target) {
-        window.scrollTo({
-          top: target.offsetTop - 60,
-          behavior: "smooth",
-        });
+        e.preventDefault();
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
-
-  // 🖤 2. Highlight Active Section in Navbar on Scroll
-  const sections = document.querySelectorAll("section");
-  const navItems = document.querySelectorAll("nav ul li a");
-
-  window.addEventListener("scroll", () => {
-    let current = "";
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      if (pageYOffset >= sectionTop - 70) {
-        current = section.getAttribute("id");
+  
+  // Header scroll effect (add background on scroll)
+  const header = document.querySelector('header');
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
       }
     });
-
-    navItems.forEach(link => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${current}`) {
-        link.classList.add("active");
-      }
-    });
-  });
-
-  // ✨ 3. Fade In Sections on Scroll
-  const fadeSections = document.querySelectorAll("section:not(#hero)");
-  console.log(fadeSections)
-  const fadeInObserver = new IntersectionObserver(
-    (entries, observer) => {
-         console.log("we have entries",entries)
-      entries.forEach(entry => {
-        console.log("we have hit an entry",entry)
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.2,
-      rootMargin: "0px 0px -50px 0px",
-    }
-  );
-
-  fadeSections.forEach(section => {
-    fadeInObserver.observe(section);
-  });
+  }
 });
+

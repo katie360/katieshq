@@ -1,0 +1,16 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign public_pages = site.pages | where_exp: 'entry', 'entry.title' %}
+  {% assign entries = public_pages | concat: site.posts | concat: site.projects %}
+  {% for entry in entries %}
+    {% if entry.sitemap != false and entry.noindex != true %}
+  <url>
+    <loc>{{ entry.url | absolute_url | xml_escape }}</loc>
+    {% if entry.last_modified_at %}<lastmod>{{ entry.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+    {% endif %}
+  {% endfor %}
+</urlset>

@@ -12,9 +12,12 @@ author_image:
   path: /assets/images/headshot.png
 description: "Master SQL JOINs — from INNER and LEFT to RIGHT and FULL. Learn how to combine tables effectively with real-world examples and diagrams."
 excerpt_separator: <!--more-->
+journal_archive_pick: true
+journal_topic: technology-engineering
 ---
 
-# Understanding SQL JOINs
+<span id="understanding-sql-joins"></span>
+
 When working with relational databases, data is often broken down into different tables, each focusing on a specific type of information. These tables are connected through relationships, making it easier to organize and manage large datasets. To pull data from these tables and make sense of it, we use SQL, the language that allows us to query, update, and combine information across multiple tables.
 
 In this post, we'll look at the basics of SQL JOINs ,what they are, how they work, and which ones you might want to use in different situations.
@@ -50,11 +53,11 @@ We'll be using two tables for our JOIN examples:
 
 #### **Users Table:**
 
-| user_id | name    | email                                       |
-| ------- | ------- | ------------------------------------------- |
-| 1       | Alice   | [alice@email.com](mailto:alice@email.com)   |
-| 2       | Bob     | [bob@email.com](mailto:bob@email.com)       |
-| 3       | Charlie | [charlie@email.com](mailto:charlie@email.com)|
+| user_id | name    | email                 |
+| ------- | ------- | --------------------- |
+| 1       | Alice   | `alice@example.com`   |
+| 2       | Bob     | `bob@example.com`     |
+| 3       | Charlie | `charlie@example.com` |
 
 #### **Orders Table:**
 
